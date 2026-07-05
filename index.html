@@ -1,83 +1,540 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Юрий — Python-разработчик</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Юрий · Портфолио</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #0a0f0a;
-            color: #b7f0b7;
-            text-align: center;
-            padding: 50px 20px;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #05080f;
+            color: #d0d8e6;
+            min-height: 100vh;
+            padding: 30px 20px;
+            overflow-x: hidden;
+            line-height: 1.6;
         }
+
+        /* ---- КОСМИЧЕСКИЙ ФОН (глубокий) ---- */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse at 30% 40%, #0d1428, #03060c 80%);
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #e0ecff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite alternate;
+            opacity: 0.3;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.1;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.3);
+            }
+        }
+
+        /* ---- КОНТЕЙНЕР ---- */
         .container {
-            max-width: 600px;
+            max-width: 1100px;
             margin: 0 auto;
+            position: relative;
+            z-index: 1;
         }
-        a {
-            color: #8fdf8f;
-            text-decoration: none;
-        }
-        a:hover {
-            color: #b7f0b7;
-        }
-        .badge {
-            display: inline-block;
-            background: #1f4f1f;
-            padding: 5px 15px;
-            margin: 5px;
+
+        /* ---- ШАПКА ---- */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            background: rgba(5, 8, 15, 0.6);
+            backdrop-filter: blur(12px);
+            padding: 20px 30px;
             border-radius: 20px;
-            font-size: 14px;
+            border: 1px solid rgba(120, 160, 255, 0.08);
+        }
+
+        .header h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #aac8ff, #7a6aff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .header .subtitle {
+            font-size: 1rem;
+            color: #7a8aa8;
+            margin-top: 4px;
+        }
+
+        .status-badge {
+            background: rgba(120, 160, 255, 0.1);
+            border: 1px solid rgba(120, 160, 255, 0.2);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #aac8ff;
+        }
+
+        /* ---- ТЕХНОЛОГИИ ---- */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tech-tag {
+            background: rgba(120, 160, 255, 0.06);
+            border: 1px solid rgba(120, 160, 255, 0.1);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #8aa0c8;
+            transition: 0.3s;
+            cursor: default;
+        }
+
+        .tech-tag:hover {
+            background: rgba(120, 160, 255, 0.15);
+            border-color: rgba(120, 160, 255, 0.3);
+        }
+
+        /* ---- СЕТКА ПРОЕКТОВ ---- */
+        .projects {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 800px) {
+            .projects {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .project-card {
+            background: rgba(10, 16, 30, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(120, 160, 255, 0.08);
+            border-radius: 20px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(120, 160, 255, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-card .title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #d0d8e6;
+            margin-bottom: 6px;
+        }
+
+        .project-card .desc {
+            color: #7a8aa8;
+            font-size: 0.95rem;
+            margin: 10px 0;
+        }
+
+        .project-card .tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 14px 0;
+        }
+
+        .project-card .tech span {
+            background: rgba(120, 160, 255, 0.06);
+            padding: 3px 14px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: #8aa0c8;
+            border: 1px solid rgba(120, 160, 255, 0.06);
+        }
+
+        /* ---- РАСШИРЕННАЯ КАРТОЧКА (OVERLAY) ---- */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 999;
+            background: rgba(3, 6, 12, 0.92);
+            backdrop-filter: blur(20px);
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .overlay-content {
+            max-width: 700px;
+            max-height: 80vh;
+            background: rgba(10, 18, 35, 0.8);
+            border: 1px solid rgba(120, 160, 255, 0.15);
+            border-radius: 24px;
+            padding: 30px 35px;
+            overflow-y: auto;
+            position: relative;
+            width: 100%;
+        }
+
+        .overlay-content .close {
+            position: sticky;
+            top: 0;
+            float: right;
+            font-size: 2rem;
+            color: #7a8aa8;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .overlay-content .close:hover {
+            color: #aac8ff;
+            transform: rotate(90deg);
+        }
+
+        .overlay-content img {
+            width: 100%;
+            border-radius: 12px;
+            margin: 15px 0;
+            border: 1px solid rgba(120, 160, 255, 0.08);
+        }
+
+        .overlay-content h2 {
+            font-size: 1.8rem;
+            color: #d0d8e6;
+            margin-bottom: 8px;
+        }
+
+        .overlay-content .full-desc {
+            color: #7a8aa8;
+            font-size: 1rem;
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+
+        .overlay-content .full-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .overlay-content .full-tech span {
+            background: rgba(120, 160, 255, 0.08);
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #8aa0c8;
+            border: 1px solid rgba(120, 160, 255, 0.08);
+        }
+
+        .overlay-content .full-link {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 28px;
+            border: 1px solid rgba(120, 160, 255, 0.2);
+            border-radius: 30px;
+            color: #aac8ff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .overlay-content .full-link:hover {
+            background: rgba(120, 160, 255, 0.1);
+            border-color: rgba(120, 160, 255, 0.4);
+        }
+
+        /* ---- КОНТАКТЫ ---- */
+        .contact {
+            margin-top: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .contact a {
+            color: #8aa0c8;
+            text-decoration: none;
+            padding: 10px 28px;
+            border: 1px solid rgba(120, 160, 255, 0.1);
+            border-radius: 30px;
+            transition: 0.3s;
+            background: rgba(5, 8, 15, 0.3);
+            backdrop-filter: blur(4px);
+        }
+
+        .contact a:hover {
+            background: rgba(120, 160, 255, 0.08);
+            border-color: rgba(120, 160, 255, 0.2);
+        }
+
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #3a4a66;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(120, 160, 255, 0.05);
+            padding-top: 25px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid rgba(120, 160, 255, 0.05);
+            margin: 30px 0;
+        }
+
+        /* ---- СКРОЛЛ СТИЛЬ ---- */
+        .overlay-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .overlay-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .overlay-content::-webkit-scrollbar-thumb {
+            background: #2a3a5a;
+            border-radius: 10px;
         }
     </style>
 </head>
 <body>
+
+    <!-- ЗВЁЗДЫ -->
+    <div class="stars" id="stars"></div>
+
     <div class="container">
-        <h1>👋 Привет, я Юрий</h1>
-        <p style="font-size: 20px;">Python-разработчик (Junior)</p>
 
-        <p>
-            <span class="badge">Python</span>
-            <span class="badge">Django</span>
-            <span class="badge">PostgreSQL</span>
-            <span class="badge">Git</span>
-            <span class="badge">Docker</span>
-        </p>
+        <!-- ШАПКА -->
+        <div class="header">
+            <div>
+                <h1>Юрий</h1>
+                <div class="subtitle">Python · Django · Backend</div>
+            </div>
+            <div>
+                <span class="status-badge">🌟 Ищу работу</span>
+                <span class="status-badge" style="margin-left: 8px;">Junior</span>
+            </div>
+        </div>
 
-        <p style="margin-top: 30px;">
-            🔗 <a href="https://github.com/твой-логин" target="_blank">GitHub</a> &nbsp;|&nbsp;
-            📱 <a href="https://t.me/твой_ник" target="_blank">Telegram</a>
-        </p>
-        <p>📧 твоя-почта@mail.ru</p>
-        <p>📞 +7 (999) 123-45-67</p>
+        <!-- ТЕХНОЛОГИИ -->
+        <div class="tech-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Django</span>
+            <span class="tech-tag">FastAPI</span>
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">Celery</span>
+            <span class="tech-tag">Redis</span>
+            <span class="tech-tag">Three.js</span>
+            <span class="tech-tag">Git</span>
+        </div>
 
-        <hr style="border-color: #1f4f1f; margin: 40px 0;">
+        <hr />
 
-        <h2>📚 Мой стек</h2>
-        <ul style="list-style: none; padding: 0;">
-            <li>✅ Django (модели, вьюхи, шаблоны, админка)</li>
-            <li>✅ PostgreSQL, SQL</li>
-            <li>✅ Git, GitHub</li>
-            <li>✅ FastAPI (начало)</li>
-            <li>✅ Docker (базово)</li>
-        </ul>
+        <!-- ПРОЕКТЫ -->
+        <div class="projects" id="projects">
+            <!-- Карточки будут вставлены через JS -->
+        </div>
 
-        <h2>📁 Проекты</h2>
-        <ul style="list-style: none; padding: 0;">
-            <li>🔹 Интернет-магазин алкоголя (Django)</li>
-            <li>🔹 Сайт вакансий (Django)</li>
-            <li>🔹 Тур-агентство (Django)</li>
-            <li>🔹 AI-чат с документами (Django + OpenAI)</li>
-        </ul>
+        <hr />
 
-        <hr style="border-color: #1f4f1f; margin: 40px 0;">
+        <!-- КОНТАКТЫ -->
+        <div class="contact">
+            <a href="https://github.com/yuriy0770" target="_blank">🐙 GitHub</a>
+            <a href="https://t.me/yuriy0770" target="_blank">📱 Telegram</a>
+            <a href="https://yuriy0770.github.io" target="_blank">🌐 Портфолио</a>
+        </div>
 
-        <p style="font-size: 14px; color: #6f9f6f;">
-            Ищу работу Junior Python-разработчиком.<br>
-            Готов к удалённой работе, быстро учусь.
-        </p>
+        <div class="footer">
+            © 2026 · Юрий · Ищу работу Junior Python-разработчиком · Готов к удалённой работе
+        </div>
     </div>
+
+    <!-- OVERLAY (расширенная карточка) -->
+    <div class="overlay" id="overlay">
+        <div class="overlay-content" id="overlayContent">
+            <button class="close" id="closeOverlay">✕</button>
+            <div id="overlayBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== ГЕНЕРАЦИЯ ЗВЁЗД =====
+        (function generateStars() {
+            const container = document.getElementById('stars');
+            const count = 350;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.setProperty('--duration', (Math.random() * 5 + 3) + 's');
+                star.style.animationDelay = (Math.random() * 6) + 's';
+                container.appendChild(star);
+            }
+        })();
+
+        // ===== ДАННЫЕ ПРОЕКТОВ =====
+        const projects = [{
+            id: 'furniture',
+            title: '🪑 BlackWood',
+            desc: 'Интернет-магазин мебели с 3D-просмотром.',
+            tech: ['Django', 'Three.js', 'PostgreSQL'],
+            fullDesc: 'Полнофункциональный интернет-магазин с 3D-просмотром товаров, корзиной и системой заказов.',
+            fullTech: ['Django', 'Three.js', 'PostgreSQL', 'DRF', 'Bootstrap', 'AJAX'],
+            github: 'https://github.com/yuriy0770/furniture_site',
+            image: 'images/furniture.jpg'
+        }, {
+            id: 'hh_analog',
+            title: '💼 JobBoard',
+            desc: 'Платформа для поиска работы с разделением ролей.',
+            tech: ['Django', 'PostgreSQL', 'Bootstrap'],
+            fullDesc: 'Сайт вакансий с соискателями, работодателями, компаниями и откликами.',
+            fullTech: ['Django', 'PostgreSQL', 'Bootstrap', 'DRF', 'Signals'],
+            github: 'https://github.com/yuriy0770/hh_analog',
+            image: 'images/hh_analog.jpg'
+        }, {
+            id: 'store_magnat',
+            title: '🛒 Magnat Store',
+            desc: 'Магазин продуктов с корзиной и авторизацией.',
+            tech: ['Django', 'PostgreSQL', 'Bootstrap'],
+            fullDesc: 'Онлайн-магазин продуктов питания с каталогом, корзиной и личным кабинетом.',
+            fullTech: ['Django', 'PostgreSQL', 'Bootstrap', 'CustomUser'],
+            github: 'https://github.com/yuriy0770/store_magnat',
+            image: 'images/store_magnat.jpg'
+        }, {
+            id: 'vancouver_restoran',
+            title: '🍁 Canadian Maple',
+            desc: 'Бронирование столиков с Telegram-уведомлениями.',
+            tech: ['Django', 'PostgreSQL', 'Docker', 'Telegram'],
+            fullDesc: 'Система бронирования столиков с админ-панелью и уведомлениями в Telegram.',
+            fullTech: ['Django', 'PostgreSQL', 'Docker', 'Telegram Bot', 'Celery'],
+            github: 'https://github.com/yuriy0770/vancouver_restoran',
+            image: 'images/vancouver_restoran.jpg'
+        }, {
+            id: 'spa',
+            title: '🌿 Spa Oasis',
+            desc: 'Управление спа-салоном с онлайн-записью.',
+            tech: ['Django', 'Celery', 'Redis', 'PostgreSQL'],
+            fullDesc: 'Система управления спа-салоном с каталогом услуг и онлайн-бронированием.',
+            fullTech: ['Django', 'Celery', 'Redis', 'PostgreSQL', 'Bootstrap', 'Docker'],
+            github: 'https://github.com/yuriy0770/spa',
+            image: 'images/spa.jpg'
+        }, {
+            id: 'tur_agent',
+            title: 'Тур Агенство',
+            desc: 'Лучшие туры по всему миру. Пляжи, горы, экзотика — выбери своё приключение. Отдых мечты по доступным ценам.',
+            tech: ['Django', 'PostgreSQL'],
+            fullDesc: 'Горящие туры',
+            fullTech: ['Django', 'PostgreSQL', 'Bootstrap'],
+            github: 'https://github.com/yuriy0770/tur_agent',
+            image: 'images/tur.jpg'
+        }];
+
+        // ===== СОЗДАНИЕ КАРТОЧЕК =====
+        const container = document.getElementById('projects');
+        projects.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'project-card';
+            card.dataset.id = p.id;
+            card.innerHTML = `
+            <div class="title">${p.title}</div>
+            <div class="desc">${p.desc}</div>
+            <div class="tech">${p.tech.map(t => `<span>${t}</span>`).join('')}</div>
+          `;
+            card.addEventListener('click', () => openOverlay(p.id));
+            container.appendChild(card);
+        });
+
+        // ===== ОТКРЫТИЕ / ЗАКРЫТИЕ OVERLAY =====
+        const overlay = document.getElementById('overlay');
+        const overlayBody = document.getElementById('overlayBody');
+        const closeBtn = document.getElementById('closeOverlay');
+
+        function openOverlay(id) {
+            const p = projects.find(proj => proj.id === id);
+            if (!p) return;
+
+            overlayBody.innerHTML = `
+            <h2>${p.title}</h2>
+            ${p.image ? `<img src="${p.image}" alt="${p.title}" onerror="this.style.display='none'" />` : ''}
+            <div class="full-desc">${p.fullDesc}</div>
+            <div class="full-tech">${p.fullTech.map(t => `<span>${t}</span>`).join('')}</div>
+            <a href="${p.github}" target="_blank" class="full-link">→ Смотреть на GitHub</a>
+          `;
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOverlay() {
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        closeBtn.addEventListener('click', closeOverlay);
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeOverlay();
+        });
+
+        // ===== ЗАКРЫТИЕ ПО ESC =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeOverlay();
+        });
+    </script>
 </body>
 </html>
